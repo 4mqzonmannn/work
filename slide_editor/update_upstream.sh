@@ -53,7 +53,7 @@ mkdir -p $W; $G worktree add -q --detach "$SLIDE/$WT" "$NEW" || { echo "worktree
 fail() { echo "== FAILED: $1"; [ -n "${2:-}" ] && echo "$2" | head -${3:-20}; echo "UPSTREAM_SHA と build/ は元のまま"; exit 1; }
 
 echo "== 1. patches"
-mkdir -p $W/chk; cp -R $WT/Sources $W/chk/Sources
+mkdir -p $W/chk; cp -R $WT/Sources $W/chk/Sources; cp -R $WT/Resources $W/chk/Resources
 for p in patches/*.patch; do
   out=$(patch -p1 -d $W/chk < $p 2>&1) || fail "patch 衝突: $p" "$out" 30
 done

@@ -18,7 +18,7 @@ if [ ! -d $LUA ]; then
   mkdir -p $LUAROOT; curl -fsSL https://www.lua.org/ftp/lua-5.4.9.tar.gz -o $LUAROOT/lua.tgz; tar xzf $LUAROOT/lua.tgz -C $LUAROOT
 fi
 # 1. パッチ済みの一時コピー
-rm -rf $SRC; mkdir -p $SRC; cp -R $UP/Sources $SRC/Sources
+rm -rf $SRC; mkdir -p $SRC; cp -R $UP/Sources $SRC/Sources; cp -R $UP/Resources $SRC/Resources   # パッチは Resources (プラグイン等) にも当てる
 for p in patches/*.patch; do patch -s -p1 -d $SRC < $p; done
 # 2. シェーダのソース文字列化 (実行時コンパイル用)
 mkdir -p $B/gen
@@ -51,7 +51,7 @@ mkfw() {
   local D=$1 F=$2
   rm -rf "$F"; mkdir -p "$F"
   cp "$D" "$F/MalodySlideEditor"
-  for r in Skins Sounds Plugins; do cp -R $UP/Resources/$r "$F/$r"; done
+  for r in Skins Sounds Plugins; do cp -R $SRC/Resources/$r "$F/$r"; done
   cat > "$F/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict><key>CFBundleExecutable</key><string>MalodySlideEditor</string><key>CFBundleIdentifier</key><string>me.bettermalody.slideeditor</string>
