@@ -85,8 +85,19 @@ for line in nm.splitlines():
         if c not in ex_cache: ex_cache[c]=exports(c)
         if sym in ex_cache[c]: ok=True
     if not ok: bad.append((frm,sym,''))
-print("ios_symcheck (%s): strong imports %d, missing %d, duplicate dylibs %d" % (SDKN, cnt, len(bad), len(dups)))
+for l in libs: load(l)   # 強参照が無いライブラリも、iOS にそのパスがあるか確かめる
+# 直接リンクしている(LC_LOAD_DYLIB)ライブラリの .tbd が無い = iOS にそのパスが無い可能性が高い → dyld が "Library not loaded" で止まるので失敗。
+# 再エクスポート先だけのもの(例: AVFoundation.tbd の armv7 向け AVFoundation.framework/Frameworks/AVFAudio)は参考表示。
+# (通信失敗でも出る。失敗はキャッシュしないので再実行で切り分けられる)
+# LC_LOAD_WEAK_DYLIB は無くても dyld が読み飛ばす(例: libswiftIOKit は iOS SDK に無いが弱リンク)ので除く
+_ol = subprocess.run(['otool','-l',bin_],capture_output=True,text=True).stdout.split('Load command')
+weak_libs = {re.search(r'name (\S+)', c).group(1) for c in _ol if 'LC_LOAD_WEAK_DYLIB' in c and re.search(r'name (\S+)', c)}
+unknown = sorted((set(libs) - weak_libs) & missing_tbd)
+print("ios_symcheck (%s): strong imports %d, missing %d, duplicate dylibs %d, unknown linked dylibs %d" % (SDKN, cnt, len(bad), len(dups), len(unknown)))
 for d in dups: print("  DUPLICATE linked dylib", d)
-if missing_tbd: print("  WARNING: could not fetch .tbd (not checked):", ", ".join(sorted(missing_tbd)))
+# .tbd が無い = その SDK にそのパスのライブラリが無い可能性が高い(macOS 式の入れ子パス等)。実機の dyld は "Library not loaded" で止まるので失敗扱い。
+# (通信失敗でも出る。失敗はキャッシュしないので再実行で切り分けられる)
+for m in unknown: print("  UNKNOWN linked dylib (no .tbd in %s; not on iOS at this path?)" % SDKN, m)
+for m in sorted(missing_tbd - set(unknown)): print("  (info) weak or re-exported dylib without .tbd, not checked:", m)
 for b in bad[:60]: print("  MISSING", *b)
-sys.exit(1 if bad or dups else 0)
+sys.exit(1 if bad or dups or unknown else 0)

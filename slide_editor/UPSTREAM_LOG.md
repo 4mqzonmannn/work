@@ -21,3 +21,22 @@
 - warnings:
   - Sources/ の追加/削除/改名(build.sh は find で拾う。例外が要るか確認): A:Sources/Core/LayerPersistence.swift A:Sources/Editor/EditorState+Layers.swift A:Sources/UI/LayerSwitchOverlay.swift 
 
+## 2026-12-13 a7ce42b0 -> 0997bc60
+- a7ce42b09a1af448c0c18a763dda47df615c8c56 -> 0997bc60cb87a79fea9cc1da6ff48adb3044272a
+- commits:
+  - 0997bc6 Update builtin plugin count expectation to 10 in Lua54EngineTests
+  - 9eca97a Fix Lua54EngineTests build errors and update LuaMethod count
+  - 2146c76 Add Lua video frame API (ReadVideoSelect/DecodeVideoFrames) and video2trace.lua
+  - 18aeb33 Fix ExtractResult property names in TraceLayerTests
+  - 402cae2 Fix Trace Layer audit issues and clip w>=2 out-of-bounds branches cleanly
+  - 1b7217b Allow Wipe placement and Wipe↔Slide conversion in Trace tab
+  - 7904820 Fix Best grade assertion (n2) in TraceLayerTests
+  - 3582011 Fix TraceLayerPersistence test argument labels in TraceLayerTests
+  - c2c6094 Add Trace Slide Layer (Phase 1): non-destructive editor tab, official-compatible compiler, persistence, and tests
+  - 0a2f064 Fix trace mode boundaries, conflicts, tool/plugin isolation, and non-monotone restore (#1, #2, #3, #9)
+  - bc353ab Fix Batch 2: unsorted .mc layer index mapping and atomic sidecar sync on save/conflict/quit
+  - 32256d7 Fix Batch 1: locked slide isolation on Undo/Redo, drag-time Undo safety, and Add segment near-head tap fallback
+  - 7f504de Slide modify / Add segment で始点単体ドラッグと seg 列再計算に対応
+- warnings:
+  - Sources/ の追加/削除/改名(build.sh は find で拾う。例外が要るか確認): A:Sources/Core/TraceLayerCompiler.swift A:Sources/Core/TraceLayerModel.swift A:Sources/Core/TraceLayerPersistence.swift A:Sources/Core/TraceWipePersistence.swift A:Sources/Editor/EditorState+TraceLayer.swift A:Sources/Plugins/PluginVideoTools.swift 
+

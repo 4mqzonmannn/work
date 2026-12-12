@@ -75,7 +75,7 @@ otool -L $W/MalodySlideEditor.ios.dylib | grep -E "AppKit|iOSSupport|/Versions/"
 # iOS 実機で dlopen できるか(iOS に無いシンボル / 重複 LC_LOAD_DYLIB)。v1.1.0〜1.1.2 の実機不具合はここで止まる
 for sdk in iPhoneOS17.0.sdk iPhoneOS18.0.sdk; do
   out=$(python3 -I ios_symcheck.py $W/MalodySlideEditor.ios.dylib $sdk 2>&1) || fail "iOS ロード検査 ($sdk)" "$out" 30
-  echo "   $(echo "$out" | tail -1)"
+  echo "   $(echo "$out" | grep "^ios_symcheck")"
 done
 echo "   ok"
 
