@@ -1,0 +1,34 @@
+--- a/Sources/Plugins/PluginFilePicker.swift
++++ b/Sources/Plugins/PluginFilePicker.swift
+@@ -17,6 +17,13 @@
+     private var completion: (([URL]) -> Void)?
+     private var cancelled: (() -> Void)?
+ 
++    /// 組み込み先 (ホストアプリ) が独自のファイル選択を出すときのフック (例: Mac で動くときの NSOpenPanel)。
++    /// true を返すとホスト側が選択を引き受け、終わったら completion か cancelled のどちらかを 1 回だけ呼ぶ。nil / false なら従来の書類ピッカー
++    nonisolated(unsafe) static var hostPresenter: ((_ types: [UTType], _ asCopy: Bool, _ multiple: Bool,
++                                                    _ cancelled: @escaping () -> Void, _ completion: @escaping ([URL]) -> Void) -> Bool)?
++    /// ホスト側の選択画面を閉じる (cancelActive から呼ぶ)
++    nonisolated(unsafe) static var hostCancel: (() -> Void)?
++
+     /// ファイルアプリを開く。選び終わったら completion に URL の一覧を渡す。
+     /// キャンセルしたとき (開けなかったとき・スワイプ閉じ・中断も) は completion は呼ばれず、cancelled があればそれが呼ばれる。
+     /// multiple = false なら、1つだけ選ばせる (ReadBytesSelect 用)
+@@ -37,6 +44,7 @@
+ 
+     /// 表示中のピッカーがあれば閉じて、待機中のキャンセルコールバックを解放する (Stop ボタン等から呼ぶ)
+     static func cancelActive() {
++        hostCancel?()
+         guard let prev = current else { return }
+         prev.finishCancelled(dismissController: true)
+     }
+@@ -47,6 +55,9 @@
+         if let prev = current {
+             prev.finishCancelled(dismissController: true)
+         }
++        if let host = hostPresenter, host(types, asCopy, multiple, { cancelled?() }, completion) {
++            return
++        }
+         guard let top = topViewController(), !top.isBeingDismissed, !top.isBeingPresented else {
+             cancelled?()
+             return

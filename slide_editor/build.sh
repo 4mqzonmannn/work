@@ -40,7 +40,7 @@ swiftc -target $TGT -sdk $SDK -F $IOSF -I $SDK/System/iOSSupport/usr/include \
   -emit-library -o $B/MalodySlideEditor.dylib \
   -Xlinker -install_name -Xlinker @rpath/MalodySlideEditor.framework/MalodySlideEditor \
   -Xlinker -exported_symbols_list -Xlinker adapter/exports.txt -Xlinker -dead_strip \
-  $SWIFTSRC stubs/RubberBandStub.swift adapter/Adapter.swift adapter/Shaders.swift adapter/DocsRedirect.swift $B/gen/ShaderSource.swift $B/obj/*.o \
+  $SWIFTSRC stubs/RubberBandStub.swift adapter/Adapter.swift adapter/Shaders.swift adapter/DocsRedirect.swift adapter/MacFilePicker.swift $B/gen/ShaderSource.swift $B/obj/*.o \
   -lc++ -lz -framework Accelerate -framework Metal -framework MetalKit -framework SwiftUI > $B/swiftc.log 2>&1 || { grep -E "error" -A3 $B/swiftc.log | head -60; exit 1; }
 codesign -f -s - $B/MalodySlideEditor.dylib
 echo "built $B/MalodySlideEditor.dylib"

@@ -93,6 +93,7 @@ private func openOnMain(_ mc: URL, _ audio: URL?, _ bg: URL?, _ cb: Callbacks, _
     guard let top = topViewController() else { gLastError = "no window to present on"; return 4 }
     BMSEShaders.install()
     BMSEDocsRedirect.install()   // 上流のバックアップ等を Documents の外へ(Malody が曲として索引して譜面が複製されたため)
+    BMSEMacFilePicker.install()  // Mac(PlayCover)ではプラグインのファイル選択を NSOpenPanel に
     if let old = gRetained { try? FileManager.default.removeItem(at: old.deletingLastPathComponent()); gRetained = nil }
 
     let fm = FileManager.default
