@@ -40,3 +40,20 @@
 - warnings:
   - Sources/ の追加/削除/改名(build.sh は find で拾う。例外が要るか確認): A:Sources/Core/TraceLayerCompiler.swift A:Sources/Core/TraceLayerModel.swift A:Sources/Core/TraceLayerPersistence.swift A:Sources/Core/TraceWipePersistence.swift A:Sources/Editor/EditorState+TraceLayer.swift A:Sources/Plugins/PluginVideoTools.swift 
 
+## 2026-12-13 0997bc60 -> cfbd8760
+- 0997bc60cb87a79fea9cc1da6ff48adb3044272a -> cfbd8760c26542bb77c607b8efebbdf91b91271b
+- commits:
+  - cfbd876 Improve video2trace_slide with high-res aspect-preserved extraction and lineart mode
+  - e557f29 Move video2trace_slide animation segs to negative beats before song start
+  - d4360d1 Fix 0-indexed note array handling in video2trace_slide.lua
+  - 8452c7e fix: support in-place .mc write for external folders, mcDigest persistence fallback, and Trace tab auto-save
+  - 91ba803 Update Lua54EngineTests counts for video2trace_slide APIs
+  - 295f20b Add video2trace_slide plugin for polyline trace slide animations
+  - c965bca Add direct numeric input and widen parameter limits in video preview
+  - 9fa4018 Add frame-by-frame video preview dialog (ShowVideoPreview) for video2trace
+  - db08770 Merge pull request #12 from 4mqzonmannn/video2trace-percentile-mode
+  - 8f05090 video2trace: add optional cleanup (specks / holes / flicker)
+  - 0da36dd video2trace: add percentile fill mode (mode 3)
+- warnings:
+  - Sources/ の追加/削除/改名(build.sh は find で拾う。例外が要るか確認): A:Sources/Plugins/PluginVideoPreview.swift A:Sources/Plugins/PluginVideoSlideTools.swift 
+
