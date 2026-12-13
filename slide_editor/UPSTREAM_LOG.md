@@ -57,3 +57,11 @@
 - warnings:
   - Sources/ の追加/削除/改名(build.sh は find で拾う。例外が要るか確認): A:Sources/Plugins/PluginVideoPreview.swift A:Sources/Plugins/PluginVideoSlideTools.swift 
 
+## 2026-12-13 cfbd8760 -> 5cce302f
+- cfbd8760c26542bb77c607b8efebbdf91b91271b -> 5cce302f85a29de59d51c272e27ba03c01672934
+- commits:
+  - 5cce302 Support millisecond precision (3 decimal places) for video startSec and durationSec
+  - 02a511a Support chunked ReplaceNoteSlideBody writes for long video2trace_slide animations
+- warnings:
+  - (none)
+
