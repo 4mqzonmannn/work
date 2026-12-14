@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""譜面の音源から Malody 向けスペクトログラム(縦=時間(上へ進む) / 横=周波数(左=低音))を生成する試作。
+"""譜面の音源から本体向けスペクトログラム(縦=時間(上へ進む) / 横=周波数(左=低音))を生成する試作。
 使い方: spectrogram.py <音源.ogg> <譜面.mc> <出力.png> [--beat0 B --beats N] [--rpb 行/拍] [--bands 96]
   --beat0/--beats を省略すると曲全体(概観)。 .mc の BPM リストと sound の offset で 拍→時間 を対応づける。
 依存: numpy, PIL, ffmpeg"""
@@ -65,7 +65,7 @@ class Timing:
         for i in range(1, len(pts)):
             self.t.append(self.t[-1] + (self.b[i] - self.b[i - 1]) * self.len[i - 1])
         self.meta = d["meta"]
-    def time_ms(self, beat):   # 拍 → 音源上の時刻(ms)。 Malody: 譜面0拍 = 音源の offset ms 目
+    def time_ms(self, beat):   # 拍 → 音源上の時刻(ms)。 本体: 譜面0拍 = 音源の offset ms 目
         i = max(0, np.searchsorted(self.b, beat, side="right") - 1)
         return self.offset + self.t[i] + (beat - self.b[i]) * self.len[i]
     def beat_at(self, ms):
@@ -92,7 +92,7 @@ def render(spec_db, hop, tm, beat0, beats, rpb, bw, lo_db, hi_db):
     v = np.clip((img - lo_db) / (hi_db - lo_db), 0, 1)
     rgb = colorize(v)
     rgb = np.repeat(rgb, bw, axis=1)            # 周波数方向を bw 倍に
-    im = Image.fromarray(rgb[::-1])              # 時間が上へ進む(Malody と同じ向き)
+    im = Image.fromarray(rgb[::-1])              # 時間が上へ進む(本体と同じ向き)
     return im
 
 def offset_check(db, hop, tm, beat0, beat1, grid=4):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ストア画面(script_store.mui)の見出しに「Malody / osu! ストア切替」ボタン(_head-btn-4, tag 9)を足す。
+"""ストア画面(script_store.mui)の見出しに「本体 / osu! ストア切替」ボタン(_head-btn-4, tag 9)を足す。
  - 右上の検索 / モードの並びへ 3 つ目として加える(押下は dylib 側 = sub_1000ACEA4 のフック)
 使い方: python3 -I build_skin_store.py <入力skin-ios.bin> <出力skin-ios.bin>"""
 import sys, os, hashlib

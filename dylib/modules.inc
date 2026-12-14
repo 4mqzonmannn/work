@@ -1,5 +1,5 @@
 // ---- Lua プラグインの描画(AddText / AddSprite): エディタのレーン上に表示するモジュール ----
-// Malody V の Editor-Specific Module 相当。X = 編集領域の幅に対する % / Beat = 縦位置(拍) / Width = 幅の % /
+// V 版の Editor-Specific Module 相当。X = 編集領域の幅に対する % / Beat = 縦位置(拍) / Width = 幅の % /
 // Height = 高さ(px) / HeightBeat = 高さ(拍)。プラグインの実行が終わっても残り、RemoveModule で消える。
 #import <ImageIO/ImageIO.h>
 @interface BMMod : NSObject {
@@ -104,7 +104,7 @@ static void mod_set_num(const char *cn, const char *ck, double v) {
     else if ([k isEqualToString:@"scaley"]) m->scaleY = v;
     else if ([k isEqualToString:@"visible"] || [k isEqualToString:@"show"]) m->visible = v != 0;
 }
-// Height の単位: Malody V は「画面の高さ = 1080」のユニット。Slide は Bezier 系プラグインの前提(レーン幅 100% = 1080)に合わせる
+// Height の単位: V 版は「画面の高さ = 1080」のユニット。Slide は Bezier 系プラグインの前提(レーン幅 100% = 1080)に合わせる
 static float mod_hunit(void *ed) {
     const Lay *l = lay_of(ed);
     if (!l) return is_taiko(ed) ? LF(ed, 128) / 1080.0f : 1.0f;      // Taiko: 画面の高さ = 1080

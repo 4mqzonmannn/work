@@ -1,4 +1,4 @@
-// Malody V エディタプラグイン(Lua)ホスト。Lua 5.4 を内蔵し、Editor / Review テーブルを bm.m 側のコールバックへ橋渡しする。
+// V 版エディタプラグイン(Lua)ホスト。Lua 5.4 を内蔵し、Editor / Review テーブルを bm.m 側のコールバックへ橋渡しする。
 // Lua のヘッダは識別子 L を使うため、bm.m(L = os_log)とは別翻訳単位にしてある。
 #ifndef LUA_HOST_H
 #define LUA_HOST_H

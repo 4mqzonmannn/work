@@ -31,7 +31,7 @@ private final class Session {
     let cb: Callbacks
     var state: EditorState?
     var host: UIViewController?
-    /// Swift 画面を載せる専用ウィンドウ(Malody の上の階層)。iOS 実機ではモーダル表示の上に純正エディタが重なり、触れなかった
+    /// Swift 画面を載せる専用ウィンドウ(本体の上の階層)。iOS 実機ではモーダル表示の上に純正エディタが重なり、触れなかった
     var window: UIWindow?
     weak var prevKey: UIWindow?
     var finished = false
@@ -92,7 +92,7 @@ private func openOnMain(_ mc: URL, _ audio: URL?, _ bg: URL?, _ cb: Callbacks, _
     guard let data = try? Data(contentsOf: mc) else { gLastError = "cannot read chart: \(mc.path)"; return 3 }
     guard let top = topViewController() else { gLastError = "no window to present on"; return 4 }
     BMSEShaders.install()
-    BMSEDocsRedirect.install()   // 上流のバックアップ等を Documents の外へ(Malody が曲として索引して譜面が複製されたため)
+    BMSEDocsRedirect.install()   // 上流のバックアップ等を Documents の外へ(本体が曲として索引して譜面が複製されたため)
     BMSEMacFilePicker.install()  // Mac(PlayCover)ではプラグインのファイル選択を NSOpenPanel に
     if let old = gRetained { try? FileManager.default.removeItem(at: old.deletingLastPathComponent()); gRetained = nil }
 
@@ -149,7 +149,7 @@ private func openOnMain(_ mc: URL, _ audio: URL?, _ bg: URL?, _ cb: Callbacks, _
             hc.view.backgroundColor = .black
             s.host = hc
             if let base = hostWindow(), let scene = base.windowScene {
-                // 専用ウィンドウを Malody の上に出す(重なり順はシステムが管理するので、純正側の描画やビュー操作で上を取られない)
+                // 専用ウィンドウを本体の上に出す(重なり順はシステムが管理するので、純正側の描画やビュー操作で上を取られない)
                 let w = UIWindow(windowScene: scene)
                 w.frame = base.frame
                 w.windowLevel = UIWindow.Level(rawValue: UIWindow.Level.normal.rawValue + 50)

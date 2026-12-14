@@ -1,10 +1,10 @@
-// DocsRedirect.swift - 上流エディタの「Documents」を Malody が読まない場所へ差し替える
+// DocsRedirect.swift - 上流エディタの「Documents」を本体が読まない場所へ差し替える
 //
 // 上流は FileManager.default.urls(for: .documentDirectory, ...) の下に MalodySlideEditor/Backups/<hash>/<name>.mc 等を書く。
-// Malody 4.3.7 は Documents 配下のフォルダを曲として索引する (Library/chart.bin, song.bin) ので、バックアップが「複製された譜面」として
+// 本体 (4.3.7) は Documents 配下のフォルダを曲として索引する (Library/chart.bin, song.bin) ので、バックアップが「複製された譜面」として
 // 曲一覧に出てしまった。上流は改変せず、-[NSFileManager URLsForDirectory:inDomains:] の Documents だけを
 // Library/Application Support/MalodySlideEditor/Documents に向ける。
-// Malody 本体は URLsForDirectory を使っておらず (文字列 0 件)、BetterMalody.dylib は NSSearchPathForDirectoriesInDomains を使うので影響しない。
+// 本体は URLsForDirectory を使っておらず (文字列 0 件)、BetterMalody.dylib は NSSearchPathForDirectoriesInDomains を使うので影響しない。
 import Foundation
 import ObjectiveC
 

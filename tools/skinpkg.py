@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Malody 無印 skin-*.bin ("Scorpio" パッケージ) の解析/再構築。読み取り専用の list/dump と pack を提供。
+"""本体(無印) skin-*.bin ("Scorpio" パッケージ) の解析/再構築。読み取り専用の list/dump と pack を提供。
 形式(IDA sub_1000C02E0 で確認):
   header : "oiprocS\\0"(8) | u32 version(=1) | u32 count
   entry  : 8B marker FFAC9C908D8F9690(LE) | u32 keylen | key(ascii) | u32 size | u32 a | u32 b | data[size]

@@ -4115,7 +4115,7 @@ static BOOL path_tap_near_point(void *path, const void *pos) {
     }
     return NO;
 }
-// オプション: Slide の Remove ツール(タグ 83)で経路のスライドを押したら、ノートごとではなく、押した位置より後ろの中継点だけを消す(Malody V と同じ)。
+// オプション: Slide の Remove ツール(タグ 83)で経路のスライドを押したら、ノートごとではなく、押した位置より後ろの中継点だけを消す(V 版と同じ)。
 // 頭(始点)を押したとき / 中継点が無いスライド / Wipe は標準どおりノートごと消す。押した位置 = 拍で、中継点の近く(0.1 拍以内)ならその中継点から後ろを消す
 static BOOL slide_remove_cut(void *ed, void *spr, void *pos) {
     uint8_t *e = (uint8_t *)ed;
@@ -4149,7 +4149,7 @@ static BOOL slide_remove_cut(void *ed, void *spr, void *pos) {
     return YES;
 }
 // ---- #8 オプション: Slide の編集(設定画面 / その他メニューの Editor options で ON) ----
-// (1) Slide → Wipe(sub_1000C5E10): 標準は始点〜終点を分割グリッドで刻んで Wipe を作り直す。オプション ON は、始点と各 seg の位置(beat / x)のまま Wipe にする(Malody V と同じ)
+// (1) Slide → Wipe(sub_1000C5E10): 標準は始点〜終点を分割グリッドで刻んで Wipe を作り直す。オプション ON は、始点と各 seg の位置(beat / x)のまま Wipe にする(V 版と同じ)
 typedef void (*s2w_fn)(void *);
 static s2w_fn orig_s2wipe;
 static void hook_s2wipe(void *ed) {
@@ -4578,7 +4578,7 @@ static void hook_openpath(void *sp) {                    // nullsub_48(std::stri
     bm_open_path(p, NULL);
 }
 
-// ---- 他のアプリ / ファイル App から「Malody で開く」(曲・スキン・音源)----
+// ---- 他のアプリ / ファイル App から「本体で開く」(曲・スキン・音源)----
 //   元のアプリは旧式の application:handleOpenURL: だけを実装している(受け取った URL をそのまま取り込み処理へ渡し、取り込み後にそのファイルを削除する)。
 //   ところが LSSupportsOpeningDocumentsInPlace = true(ファイル App に曲フォルダを見せるのに必要)だと iOS は新式の
 //   application:openURL:options: を前提にし、無いと UIKit のアサーションで落ちる(実機で確認)。

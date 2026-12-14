@@ -65,3 +65,28 @@
 - warnings:
   - (none)
 
+## 2026-12-14 5cce302f -> c702e193
+- 5cce302f85a29de59d51c272e27ba03c01672934 -> c702e1933ac4be336d331eb3de35821dd63ab755
+- commits:
+  - c702e19 Remove join_slides_fixed.lua and all references
+  - 7219a73 test: use Beat(4, 1005, 2000) (2251.25ms in Float32) for +1.55ms overlap boundary test
+  - e612492 test: place nearTrace at 2251.0ms to test +1.55ms overlap boundary without triggering 2250ms collision shift
+  - 91fd073 Preserve original trace host slide end timing and shape with 25ms pre-end floor
+  - 24271cc Add Setting slider to adjust inactive/locked layer note opacity
+  - affee69 Keep edit mode and trace layer undo history across FX preview
+  - c91502f Cover post-song finish tail in opening wipe plug P margin
+  - 6ebfd3a Align effect serialization, Trace Wipe, Trace Layer, and video2trace Lua with official Malody spec
+  - fa963d4 Fix empty notes range crash in flagSimul loop
+  - f4cc368 Align TestPlay engine and renderer with official Malody Slide spec
+  - 685b9a9 test: align Batch 3 TraceLayerTests inputs with SlideCore timing delay, negative beat, and +1.55ms boundary
+  - bce2fe4 test: fix extraneous store label in Batch 3 restore regression test
+  - e33fdaa fix: Batch 3 medium/low audit fixes across trace compiler, wipe converter, TestPlay, editor state, persistence, and video Lua plugins
+  - f750991 fix: align Batch 2 test fixtures with hostJumpMagnitude and 1/288 quantization
+  - 61c8ac1 fix: align Batch 2 regression test helper signatures
+  - d7e5d0c fix: use ChartData.times and TimePoint in fxEffectMap and FX BPM test
+  - 74cc53c fix: Batch 2 high-priority video-plugin/TestPlay/FX/tool-transition fixes and regression tests
+  - 3b2b574 test: re-enable editing mode before entering traceLayerActive in video guard test
+  - a57535d fix: Batch 1 critical trace/persistence/video-plugin boundary fixes and regression tests
+- warnings:
+  - (none)
+

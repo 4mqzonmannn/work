@@ -424,7 +424,7 @@ static NSData *osu_srv_reply(NSString *path, NSDictionary<NSString *, NSString *
                               @"st": @(([x[@"approved"] intValue] >= 1) ? 1 : 0) }];
         }
         obj = @{ @"code": @0, @"data": out };
-    } else if ([path hasSuffix:@"/list"] && [q[@"type"] isEqualToString:@"2"]) {   // 曲(sid)の中の譜面一覧。Malody のストアは安定版(type 2)以外を ID 検索でしか出さないので、すべて 2 とする
+    } else if ([path hasSuffix:@"/list"] && [q[@"type"] isEqualToString:@"2"]) {   // 曲(sid)の中の譜面一覧。本体のストアは安定版(type 2)以外を ID 検索でしか出さないので、すべて 2 とする
         NSData *d = osu_srv_fetch([NSString stringWithFormat:@"https://api.sayobot.cn/v2/beatmapinfo?0=%d", q[@"sid"].intValue], 15);
         id js = d ? [NSJSONSerialization JSONObjectWithData:d options:0 error:nil] : nil;
         NSMutableArray *out = [NSMutableArray array];
@@ -588,7 +588,7 @@ static int64_t hook_store(void *cl, int64_t type, void *arg, int64_t ud) {
     if (arg) { uint8_t *as = (uint8_t *)arg; a = (as[23] & 0x80) ? *(const char **)as : (const char *)as; }
     osu_srv_log([NSString stringWithFormat:@"client: type=%lld state=%d arg=%s", (long long)type, *(int *)(c + 104), a]);
     str_swap(c + 112, sb, [NSString stringWithFormat:@"http://127.0.0.1:%d/", OSU_SRV_PORT].UTF8String, ubuf, sizeof ubuf);
-    // key が空(Malody に未ログイン)のときだけ仮の key / uid を入れる(入れないと認証つきの要求が送られずに -1000 になる)。ログイン済みなら本物のまま公式へ素通しする
+    // key が空(本体に未ログイン)のときだけ仮の key / uid を入れる(入れないと認証つきの要求が送られずに -1000 になる)。ログイン済みなら本物のまま公式へ素通しする
     BOOL noKey = (c[136 + 23] & 0x80) ? (*(uint64_t *)(c + 136 + 8) == 0) : (c[136 + 23] == 0);
     static char kbuf[8]; static char ibuf[8];
     if (noKey) { str_swap(c + 136, sk, "osu", kbuf, sizeof kbuf); str_swap(c + 160, su, "1", ibuf, sizeof ibuf); }
@@ -596,7 +596,7 @@ static int64_t hook_store(void *cl, int64_t type, void *arg, int64_t ud) {
     memcpy(c + 112, sb, 24); if (noKey) { memcpy(c + 136, sk, 24); memcpy(c + 160, su, 24); }
     return r;
 }
-// ストア画面のタッチ(sub_1000ACEA4(store, ev, node)): 見出しの切替ボタン(tag 9)で Malody / osu! ストアを切り替え、「ALL」タブの押下と同じ手順で一覧を取り直す
+// ストア画面のタッチ(sub_1000ACEA4(store, ev, node)): 見出しの切替ボタン(tag 9)で本体 / osu! ストアを切り替え、「ALL」タブの押下と同じ手順で一覧を取り直す
 typedef int64_t (*storetouch_fn)(void *, int, void *);
 static storetouch_fn orig_storetouch;
 static void *kb_fake_node(int tag);

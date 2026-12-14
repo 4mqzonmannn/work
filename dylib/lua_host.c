@@ -1,4 +1,4 @@
-// Malody V エディタプラグイン API → bm.m コールバック。Lua 5.4(third_party/lua)を使う。
+// V 版エディタプラグイン API → bm.m コールバック。Lua 5.4(third_party/lua)を使う。
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

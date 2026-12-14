@@ -1,4 +1,4 @@
-// ---- Lua プラグイン(Malody V エディタプラグイン互換) ----
+// ---- Lua プラグイン(V 版エディタプラグイン互換) ----
 // Documents/export_plugins/*.lua(ファイルアプリから追加できる)を一覧し、BPM ボタンの選択メニュー(BPM / Effect / Plugins)のパネルから実行する。
 // パネルは Effect リストと同じ作り(スキンの _plpanel / _pllist を UI 初期化で結び付け、行は同じ生成処理)。
 // Lua 本体と Editor/Review テーブルは lua_host.c。ここはエディタの内部へつなぐコールバック。
@@ -260,7 +260,7 @@ static int h_sel(int *ids, int max) {
         intptr_t id = (intptr_t)CFDictionaryGetValue(gPlId, note);
         if (id > 0) ids[m++] = (int)id - 1;
     }
-    // 選んだ順(タップ順・投げ縄の内部順)ではなく、時系列(始点の拍 → x)に並べて渡す。Malody V の GetSelectNotes と同じ(wipe を slide にまとめるプラグインなどが、seg を時系列で作れる)
+    // 選んだ順(タップ順・投げ縄の内部順)ではなく、時系列(始点の拍 → x)に並べて渡す。V 版の GetSelectNotes と同じ(wipe を slide にまとめるプラグインなどが、seg を時系列で作れる)
     if (m > 1) {
         NSMutableArray<NSNumber *> *arr = [NSMutableArray arrayWithCapacity:(NSUInteger)m];
         for (int i = 0; i < m; i++) [arr addObject:@(ids[i])];
@@ -1289,7 +1289,7 @@ static void pl_dialog_show(void) {
     NSArray *items = @[ [NSString stringWithFormat:@"OK  (%@)", v], @"+1", @"-1", @"+10", @"-10", @"+100", @"-100", @"Keyboard..." ];
     pl_dlg_open(scene, [NSString stringWithFormat:@"%@: %@", title, v], items, 300, pl_dlg_cb);
 }
-// 文字入力(GetUserInput): iOS 標準の入力ウィンドウ(UIAlertController + テキスト欄、標準キーボード)で受ける。Malody V と同じ作法。
+// 文字入力(GetUserInput): iOS 標準の入力ウィンドウ(UIAlertController + テキスト欄、標準キーボード)で受ける。V 版と同じ作法。
 // 確定 = 先頭の要求のコールバックへ文字列 / キャンセル = nil。パネルは開かない
 static void pl_input_commit(void *ed, NSString *txt);
 static BOOL gPlNativeOn, gPlNativeFail;     // Fail = 標準の入力ウィンドウを出せなかった(以降はパネルの入力欄)

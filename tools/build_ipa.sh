@@ -6,7 +6,7 @@
 set -euo pipefail
 P="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-$P/build/BetterMalody_v1.1.6.ipa}"
-BUNDLE_ID="${BM_BUNDLE_ID:-me.bettermalody.m}"   # 既定は別アプリ。正規の Malody と同じ ID にする = BM_BUNDLE_ID=me.mugzone.m(曲を引き継いで上書きしたい場合)
+BUNDLE_ID="${BM_BUNDLE_ID:-me.bettermalody.m}"   # 既定は別アプリ。正規の本体と同じ ID にする = BM_BUNDLE_ID=me.mugzone.m(曲を引き継いで上書きしたい場合)
 APP_NAME="BetterMalody"
 ST="$P/build/stage"
 rm -rf "$ST"; mkdir -p "$ST" "$(dirname "$OUT")"
@@ -77,6 +77,9 @@ PL="$APP/Info.plist"
 # 5) 旧署名 / DRM 残骸を除いて ad-hoc 署名し、IPA に固める
 rm -rf "$APP/_CodeSignature" "$APP/SC_Info"
 codesign -f -s - "$APP" >/dev/null 2>&1
+# 同梱してはいけない第三者のコードの検査 (上流 Issue #13 で指摘され、上流 c702e19 で削除されたファイル)。名前は出さず、ファイル名と SHA-256 で照合する
+BAD=$( { find "$APP/Frameworks/MalodySlideEditor.framework" -iname 'join_slides*'; find "$APP/Frameworks/MalodySlideEditor.framework" -name '*.lua' -exec shasum -a 256 {} + | grep -Ff "$P/tools/blocked_sha256.txt"; } | head -5)
+[ -z "$BAD" ] || { echo "ERROR: 同梱してはいけないコードが入っている: $BAD"; exit 1; }
 rm -f "$OUT"; (cd "$ST" && zip -qry "$OUT" Payload)
 rm -rf "$ST" "$W"
 echo "built: $OUT ($(du -h "$OUT" | cut -f1))"
